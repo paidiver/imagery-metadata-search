@@ -3,6 +3,8 @@ import { Divider } from '@heroui/divider';
 import { IconButton } from 'src/components/common/IconButton';
 import { SetMetadataRecord } from 'src/types/setSearch';
 
+import { MetadataLink } from './MetadataLink';
+
 export function SetMetadataResults({ results, setViewedItem }: { results: SetMetadataRecord[]; setViewedItem: (item: SetMetadataRecord) => void; }) {
   return (
     <div className="flex flex-col gap-4">
@@ -23,12 +25,14 @@ export function SetMetadataResults({ results, setViewedItem }: { results: SetMet
             </div>
             {item.abstract && <div>{item.abstract}</div>}
           </CardBody>
-          <Divider />
-          <CardFooter className="text-sm flex flex-col gap-1">
-            {item.project && <div>Project: {item.project.name}</div>}
-            {item.context && <div>Context: {item.context.name}</div>}
-            {item.handle && <div>Handle: {item.handle}</div>}
-          </CardFooter>
+          {item.handle && (
+            <>
+              <Divider />
+              <CardFooter className="text-sm">
+                <div>Handle: <MetadataLink value={item.handle} /></div>
+              </CardFooter>
+            </>
+          )}
         </Card>
       ))}
     </div>
